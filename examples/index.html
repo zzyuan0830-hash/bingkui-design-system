@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingkui design system — specimen</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:24px}
+  .swatch{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13px}
+  .swatch span{display:block;height:64px}
+  .swatch p{padding:8px 10px}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
+</style>
+</head>
+<body data-bk>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+  <section class="section"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">Specimen</p><h2>Bingkui design system</h2><p>Tokens and base components, direction A "glacier".</p></div>
+    <h3>Colour</h3>
+    <div class="swatches" id="swatches"></div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <h1>Heading one</h1><h2 style="margin-top:16px">Heading two</h2><h3 style="margin-top:16px">Heading three</h3>
+    <p style="margin-top:16px">Body text is Outfit 400 at 16px with a 1.6 line height and a 66 character measure. <span class="tag">Tag</span></p>
+    <div class="row"><a class="button" href="#">Primary button</a><a class="button button-outline" href="#">Outline button</a></div>
+    <div class="row"><div class="card" style="max-width:360px"><h3>Card</h3><p style="margin-top:8px;color:var(--muted)">20px corners, one hairline border.</p></div><div class="notice">A notice block uses the pale teal surface.</div></div>
+  </div></section>
+  <section class="section section-dark"><div class="wrap">
+    <p class="eyebrow">Dark band</p><h2>Text on the dark band</h2><p style="margin-top:12px">Running text uses the soft tone. <a class="button" href="#" style="margin-left:12px">Button</a></p>
+  </div></section>
+</main>
+<script>
+  const names=['paper','cream','sage','notice','forest','ink','muted','line','line-strong','field-line','primary','primary-hover','accent','danger','on-dark-soft','on-dark-muted'];
+  const cs=getComputedStyle(document.documentElement), box=document.getElementById('swatches');
+  for(const n of names){const v=cs.getPropertyValue('--'+n).trim();const d=document.createElement('div');d.className='swatch';d.innerHTML=`<span style="background:${v}"></span><p><strong>--${n}</strong><br>${v}</p>`;box.appendChild(d);}
+</script>
+</body>
+</html>

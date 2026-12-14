@@ -1,0 +1,48 @@
+/* Bingkui base: type, layout primitives and components. Load tokens/tokens.css first.
+   Everything is scoped under [data-bk] so it can sit inside another page without leaking. */
+[data-bk]{margin:0;background-color:var(--paper);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+[data-bk] *{box-sizing:border-box}
+[data-bk] img{max-width:100%;height:auto;display:block}
+[data-bk] a{color:inherit;text-decoration:none}
+[data-bk] h1,[data-bk] h2,[data-bk] h3{font-family:var(--display);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+[data-bk] h1{font-size:clamp(40px,4.6vw,66px)}
+[data-bk] h2{font-size:clamp(32px,3.6vw,52px)}
+[data-bk] h3{font-size:24px}
+[data-bk] p{margin:0;max-width:66ch;text-wrap:pretty}
+[data-bk] :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* Layout */
+[data-bk] .wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--gutter)}
+[data-bk] .section{padding-block:clamp(56px,7vw,96px)}
+[data-bk] .section-dark{background-color:var(--forest);color:var(--on-dark-soft)}
+[data-bk] .section-dark h2,[data-bk] .section-dark h3{color:var(--on-dark)}
+[data-bk] .section-dark :focus-visible{outline-color:var(--on-dark)}
+/* Two light sections in a row: a short primary-colour rule on the shared edge. */
+[data-bk] .section:not(.section-dark):has(+ .section:not(.section-dark)){padding-block-end:clamp(28px,3.5vw,48px)}
+[data-bk] .section:not(.section-dark) + .section:not(.section-dark){position:relative;padding-block-start:clamp(28px,3.5vw,48px)}
+[data-bk] .section:not(.section-dark) + .section:not(.section-dark)::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;margin-inline:auto;width:56px;height:2px;transform:translateY(-50%);background:var(--primary)}
+
+/* Section heading with eyebrow */
+[data-bk] .section-head{text-align:center;margin-bottom:clamp(32px,4vw,56px)}
+[data-bk] .section-head h2{font-size:clamp(38px,4.6vw,60px)}
+[data-bk] .section-head p{margin:14px auto 0;color:var(--muted)}
+[data-bk] .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+[data-bk] .eyebrow::before,[data-bk] .eyebrow::after{content:"";inline-size:34px;block-size:1px;background:currentColor;opacity:.6}
+
+/* Buttons */
+[data-bk] .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1px solid var(--primary);border-radius:var(--radius-pill);background:var(--primary);color:#fff;font:500 15px/1.3 var(--sans);cursor:pointer;transition:background-color 160ms var(--ease)}
+[data-bk] .button:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+[data-bk] .button-outline{background:transparent;border-color:var(--ink);color:var(--ink)}
+[data-bk] .button-outline:hover{background:var(--sage);border-color:var(--ink)}
+
+/* Card, notice, tag */
+[data-bk] .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px}
+[data-bk] .notice{background:var(--notice);border-radius:var(--radius);padding:14px 18px}
+[data-bk] .tag{display:inline-block;padding:2px 8px;border:1px dashed var(--accent);border-radius:var(--radius-pill);font:500 11px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);vertical-align:middle}
+
+/* Accessibility helpers */
+[data-bk] .skip-link{position:absolute;left:-9999px}
+[data-bk] .skip-link:focus{left:16px;top:16px;z-index:100;padding:10px 14px;background:var(--card);border:1px solid var(--ink)}
+[data-bk] .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){[data-bk] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,26 @@
+/* Bingkui design tokens — direction A "glacier" (2026-12-12).
+   White pages, deep blue-grey text, one teal primary, sans-serif headings, three corner sizes. */
+@font-face{font-family:'Outfit';src:url('../fonts/outfit-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:optional}
+@font-face{font-family:'Outfit';src:url('../fonts/outfit-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:optional}
+@font-face{font-family:'Outfit';src:url('../fonts/outfit-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:optional}
+/* Headings: Outfit SemiBold under its own family name, drawn at 90%, with metric-matched local stand-ins. */
+@font-face{font-family:'Bingkui Heading';src:url('../fonts/outfit-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:optional;size-adjust:90%}
+@font-face{font-family:'Bingkui Heading Fallback';src:local('Arial Bold'),local('Arial-BoldMT');font-weight:600;font-style:normal;size-adjust:85%}
+@font-face{font-family:'Bingkui Heading Fallback Android';src:local('Roboto Bold'),local('Roboto-Bold');font-weight:600;font-style:normal;size-adjust:90%}
+:root{
+  /* Surfaces */
+  --paper:#fff;--cream:#f4f7f9;--card:#fff;--sage:#eef3f6;--notice:#d9edf1;--forest:#0f2a3d;
+  /* Text */
+  --ink:#0f2a3d;--text:#0f2a3d;--muted:#51606e;
+  /* Lines */
+  --line:#dde3e8;--line-strong:#b8c2cc;--field-line:#8794a1;
+  /* Action and state */
+  --primary:#0b7285;--primary-hover:#095a69;--accent:#0b6e80;--focus:#0b7285;--danger:#a3261b;
+  /* On the dark band */
+  --on-dark:#fff;--on-dark-soft:#d5dee5;--on-dark-muted:#b4c0cb;--on-dark-line:rgba(255,255,255,.24);
+  /* Type */
+  --sans:'Outfit',Arial,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  --display:'Bingkui Heading','Bingkui Heading Fallback','Bingkui Heading Fallback Android',var(--sans);
+  /* Layout, corners, motion */
+  --gutter:clamp(20px,4.45vw,64px);--radius-lg:20px;--radius:12px;--radius-pill:999px;--ease:cubic-bezier(.2,.7,.2,1);
+}
