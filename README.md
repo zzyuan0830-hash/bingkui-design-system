@@ -56,10 +56,10 @@ The Bingkui name, wordmark, logo, product photography and site copy are not part
 
 ## License
 
-Not chosen yet. The Outfit font files are under the SIL Open Font License 1.1 (`fonts/Outfit-OFL.txt`).
+MIT, see `LICENSE`. The Outfit font files in `fonts/` are under the SIL Open Font License 1.1 (`fonts/Outfit-OFL.txt`), not MIT.
 
 ---
 
 ## 中文说明
 
-冰魁网站当前视觉（方向 A「冰川」，2026-12-12 定稿）的设计规范：颜色、字体、圆角、间距、动效和几个基础组件。直接引入 `tokens/tokens.css` 和 `css/base.css`，在外层元素加 `data-bk` 即可使用；打开 `examples/index.html` 查看样张。品牌名称、标志、产品图片和网站文案不在本仓库内。
+冰魁网站当前视觉（方向 A「冰川」，2026-12-12 定稿）的设计规范：颜色、字体、圆角、间距、动效和几个基础组件。直接引入 `tokens/tokens.css` 和 `css/base.css`，在外层元素加 `data-bk` 即可使用；打开 `examples/index.html` 查看样张。品牌名称、标志、产品图片和网站文案不在本仓库内。代码和规范采用 MIT 许可证，Outfit 字体沿用 SIL OFL 1.1。
